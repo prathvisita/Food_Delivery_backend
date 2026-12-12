@@ -1,0 +1,48 @@
+package com.pksita.foodDelivery.Security;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationContext;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+
+@Component
+@RequiredArgsConstructor
+public class JwtFilter extends OncePerRequestFilter {
+    private final JwtSec jwtSec;
+
+    private final ApplicationContext context;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+     String jwt = request.getHeader("Authorization");
+     String token=null;
+     String username=null;
+     if(jwt!=null&&jwt.startsWith("Bearer ")) {
+         token=jwt.substring(7);
+         username=jwtSec.extract(token);
+     }
+
+     if(username!=null&& SecurityContextHolder.getContext().getAuthentication()==null) {
+         UserDetails userDetails=context.getBean(MyuserNameDetailsService.class).loadUserByUsername(username);
+
+         if(jwtSec.validate(userDetails,token)){
+             UsernamePasswordAuthenticationToken AUTH_TOKEN=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+             AUTH_TOKEN.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+             SecurityContextHolder.getContext().setAuthentication(AUTH_TOKEN);
+         }
+
+     }
+        filterChain.doFilter(request,response);
+     }
+}
+
