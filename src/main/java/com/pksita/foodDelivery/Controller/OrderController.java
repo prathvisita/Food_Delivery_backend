@@ -19,9 +19,9 @@ public class OrderController {
         return orderService.getAllOrders(username);
     }
 
-    @PostMapping("/{username}/{foodId}")
-    public Orders addOrder(@PathVariable String username,@PathVariable Long foodId, @RequestBody AddressRequestDto addressRequestDto) {
-        return orderService.createOrder(username, foodId, addressRequestDto);
+    @PostMapping("/{foodId}")
+    public Orders addOrder(@PathVariable Long foodId, @RequestBody AddressRequestDto addressRequestDto) {
+        return orderService.createOrder( foodId, addressRequestDto);
     }
 
     @DeleteMapping("/{order-id}/cancel")

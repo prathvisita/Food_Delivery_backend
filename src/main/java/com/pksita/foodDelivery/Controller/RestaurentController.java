@@ -1,5 +1,6 @@
 package com.pksita.foodDelivery.Controller;
 
+import com.pksita.foodDelivery.Dtos.AddressRequestDto;
 import com.pksita.foodDelivery.Dtos.FoodRequestDto;
 import com.pksita.foodDelivery.Dtos.RestaurentsRequestDto;
 import com.pksita.foodDelivery.Model.Foods;
@@ -34,7 +35,16 @@ public class RestaurentController {
         return ResponseEntity.status(HttpStatus.CREATED).body(restaurentService.addRestaurent(restaurents));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<?> deleteRestaurents(@PathVariable Long id){
+        restaurentService.deleteByRestaurentsId(id);
+        return ResponseEntity.noContent().build();
+    }
 
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Restaurents>updateAdress(@RequestBody AddressRequestDto addressRequestDtoRequestDto , @PathVariable Long id){
+        return ResponseEntity.ok(restaurentService.updateRestaurentAddress(addressRequestDtoRequestDto,id));
+    }
 
 }

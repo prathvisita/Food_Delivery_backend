@@ -7,6 +7,7 @@ import com.pksita.foodDelivery.Model.*;
 import com.pksita.foodDelivery.Repository.*;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -29,11 +30,11 @@ public class OrderService {
 
 
     @Transactional
-    public Orders createOrder(String username, Long foodId, AddressRequestDto addressRequestDto) {
-        Users user =usersRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException("user with user name"+username+" not found"));
+    public Orders createOrder( Long foodId, AddressRequestDto addressRequestDto) {
+        Users user =usersRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).orElseThrow(() -> new UserNotFoundException("user with user name not found"));
         Foods food=foodsRepository.findById(foodId).orElseThrow(() -> new RuntimeException("food with id "+foodId+" not found"));
 
-        Address address=addressRepository.findByAddressNumberAndUser_Username(addressRequestDto.getAddressNumber(),username).orElseGet(()-> addressRepository.save(Address.builder()
+        Address address=addressRepository.findByAddressNumberAndUser_Username(addressRequestDto.getAddressNumber(), user.getUsername()).orElseGet(()-> addressRepository.save(Address.builder()
                 .addressNumber(addressRequestDto.getAddressNumber())
                 .street(addressRequestDto.getStreet())
                 .city(addressRequestDto.getCity())

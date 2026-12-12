@@ -10,6 +10,7 @@ import com.pksita.foodDelivery.Repository.FoodsRepository;
 import com.pksita.foodDelivery.Repository.UsersRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,17 +23,18 @@ public class CartService {
     private final FoodsRepository foodsRepository;
     private final CartItemsRepository cartItemsRepository;
 
-    public List<CartItems> getCartItems(Long userId) {
-        Users user=userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+    @Transactional
+    public List<CartItems> getCartItems() {
+        Users user=userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).orElseThrow(() -> new RuntimeException("User not found"));
         return user.getCart().getItems();
     }
 
     @Transactional
-    public CartItems createCartItem(Long userId,Long foodId) {
-        Users user=userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
+    public CartItems createCartItem(Long foodId) {
+        Users user=userRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).orElseThrow(() -> new RuntimeException("User not found"));
         Cart cart=user.getCart();
         Foods food=foodsRepository.findById(foodId).orElseThrow(() -> new RuntimeException("Food not found"));
-        CartItems isExixts=cartItemsRepository.findByCartIdAndFoodId(cart.getId(),foodId).orElseGet(() ->cartItemsRepository.save(CartItems.builder()
+        CartItems isExixts=cartItemsRepository.findByCart_IdAndFood_Id(cart.getId(),foodId).orElseGet(() ->cartItemsRepository.save(CartItems.builder()
                 .food(food)
                 .cart(cart)
                 .quantity(0)
@@ -44,22 +46,19 @@ public class CartService {
             if(!food.getCartItems().contains(isExixts)) {
                 food.getCartItems().add(isExixts);
             }
-            cartItemsRepository.save(isExixts);
             return isExixts;
     }
 
     @Transactional
-    public void deleteCartItem(Long userId,Long foodId) {
-        Users user=userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
-        Cart cart=user.getCart();
-        Foods food=foodsRepository.findById(foodId).orElseThrow(() -> new RuntimeException("Food not found"));
-        CartItems item=cartItemsRepository.findByCartIdAndFoodId(cart.getId(), foodId).orElseThrow(() -> new RuntimeException("Item not found"));
+    public void deleteCartItem(Long cartItemId) {
+        CartItems item=cartItemsRepository.findById(cartItemId).orElseThrow(() -> new RuntimeException("CartItem not found"));
+        Cart cart=item.getCart();
+        Foods food=item.getFood();
         if(item.getQuantity()>1){
             item.setQuantity(item.getQuantity()-1);
-            cartItemsRepository.save(item);
         }else {
                 cart.getItems().remove(item);
-            cartItemsRepository.delete(item);
+                food.getCartItems().remove(item);
         }
     }
 

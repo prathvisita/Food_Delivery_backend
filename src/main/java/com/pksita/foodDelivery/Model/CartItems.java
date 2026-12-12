@@ -15,12 +15,13 @@ import org.apache.catalina.User;
 public class CartItems {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long orderId;
+    private Long id;
 
     private int quantity;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cart_id")
+    @JsonIgnoreProperties("items")
     private Cart cart;
 
     @ManyToOne(fetch = FetchType.LAZY)

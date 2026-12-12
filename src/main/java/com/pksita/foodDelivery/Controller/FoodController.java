@@ -40,4 +40,9 @@ public class FoodController {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/food-id/{id}")
+    public ResponseEntity<Foods> updateFood(@RequestBody FoodRequestDto foodRequestDto,@PathVariable Long id){
+        return ResponseEntity.ok(foodService.updateFoods(foodRequestDto,id));
+    }
+
 }

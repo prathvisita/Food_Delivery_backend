@@ -18,7 +18,7 @@ import java.io.IOException;
 @Component
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {
-    private final JwtSec jwtSec;
+    private final JwtService jwtService;
 
     private final ApplicationContext context;
 
@@ -29,13 +29,13 @@ public class JwtFilter extends OncePerRequestFilter {
      String username=null;
      if(jwt!=null&&jwt.startsWith("Bearer ")) {
          token=jwt.substring(7);
-         username=jwtSec.extract(token);
+         username= jwtService.extract(token);
      }
 
      if(username!=null&& SecurityContextHolder.getContext().getAuthentication()==null) {
          UserDetails userDetails=context.getBean(MyuserNameDetailsService.class).loadUserByUsername(username);
 
-         if(jwtSec.validate(userDetails,token)){
+         if(jwtService.validate(userDetails,token)){
              UsernamePasswordAuthenticationToken AUTH_TOKEN=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
              AUTH_TOKEN.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
              SecurityContextHolder.getContext().setAuthentication(AUTH_TOKEN);

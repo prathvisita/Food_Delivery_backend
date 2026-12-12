@@ -53,7 +53,6 @@ public class RestaurentService {
     public void deleteByRestaurentsId(Long restaurentsId) {
         Restaurents restaurents = restaurentsRepository.findById(restaurentsId).orElseThrow (()-> new RuntimeException("Restaurents with id " + restaurentsId + " not found"));
         restaurents.getFoods().clear();
-
         restaurentsRepository.delete(restaurents);
     }
 

@@ -18,15 +18,12 @@ public class AuthController {
 
     private final UserService userService;
 
-//     @GetMapping
-//     public List<Users> getAll(){
-//        return userService.getAll();
-//     }
-
      @GetMapping
-     public String get (){
-         return "Hello World";
+     public List<Users> getAll(){
+        return userService.getAll();
      }
+
+
 
     @PostMapping("/register")
     public ResponseEntity<Users>registerUser(@RequestBody @Valid UserRequestDto user){

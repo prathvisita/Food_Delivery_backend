@@ -73,17 +73,7 @@ public class FoodService {
         food.setCategory(foods.getCategory());
         food.setImageUrl(foods.getImageUrl());
         food.setRestaurant(restaurents);
-        Foods foods1=restaurents.getFoods().stream().filter(fooditem->fooditem.getId().equals(food.getId())).findFirst().orElse(null);
-        if(foods1==null) {
-          restaurents.getFoods().add(food);
-        }else {
-          foods1.setName(food.getName());
-          foods1.setPrice(food.getPrice());
-          foods1.setDescription(food.getDescription());
-          foods1.setCategory(food.getCategory());
-          foods1.setImageUrl(food.getImageUrl());
-        }
-        foodsRepository.save(food);
+        restaurents.getFoods().add(food);
         return food;
     }
 }

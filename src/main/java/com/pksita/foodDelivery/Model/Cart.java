@@ -25,7 +25,7 @@ public class Cart {
         @JsonIgnoreProperties("cart")
         private Users user;
 
-        @OneToMany(mappedBy = "cart", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+        @OneToMany(mappedBy = "cart", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
         @JsonIgnoreProperties("cart")
         @Builder.Default
         private List<CartItems> items=new ArrayList<>();

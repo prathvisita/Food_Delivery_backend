@@ -5,7 +5,7 @@ import com.pksita.foodDelivery.Dtos.UserRequestDto;
 import com.pksita.foodDelivery.Model.Cart;
 import com.pksita.foodDelivery.Model.Users;
 import com.pksita.foodDelivery.Repository.UsersRepository;
-import com.pksita.foodDelivery.Security.JwtSec;
+import com.pksita.foodDelivery.Security.JwtService;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -13,7 +13,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,7 +22,7 @@ import java.util.List;
 public class UserService {
     private final UsersRepository usersRepository;
     private final BCryptPasswordEncoder bCryptPasswordEncoder;
-    private final JwtSec jwtSec;
+    private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
     public List<Users> getAll(){
@@ -54,9 +53,10 @@ public class UserService {
     public String login(UserLoginRequestDto user){
         Users users=Users.builder()
                 .username(user.getUsername())
+                .password(bCryptPasswordEncoder.encode(user.getPassword()))
                 .build();
-        Authentication auth=authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(users.getUsername(), users.getPassword()));
-      if(  auth.isAuthenticated()) return jwtSec.getToken(users);
+        Authentication auth=authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
+      if(  auth.isAuthenticated()) return jwtService.getToken(users);
       return "Enter Valid Credentials";
     }
 }
