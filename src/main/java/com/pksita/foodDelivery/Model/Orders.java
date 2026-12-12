@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 
+import java.math.BigInteger;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -32,6 +33,14 @@ public class Orders {
     private OrderStatus OrderStatus;
 
 
+    private String paymentType;
+
+    @Enumerated(EnumType.STRING)
+    private String paymentStatus;
+
+
+
+    private BigInteger quantity;
 
     @OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("order")

@@ -1,6 +1,7 @@
 package com.pksita.foodDelivery.Controller;
 
 import com.pksita.foodDelivery.Dtos.AddressRequestDto;
+import com.pksita.foodDelivery.Dtos.OrderRequestDto;
 import com.pksita.foodDelivery.Model.Orders;
 import com.pksita.foodDelivery.Service.OrderService;
 import lombok.RequiredArgsConstructor;
@@ -19,9 +20,9 @@ public class OrderController {
         return orderService.getAllOrders(username);
     }
 
-    @PostMapping("/{foodId}")
-    public Orders addOrder(@PathVariable Long foodId, @RequestBody AddressRequestDto addressRequestDto) {
-        return orderService.createOrder( foodId, addressRequestDto);
+    @PostMapping
+    public Orders addOrder(@RequestBody OrderRequestDto  orderRequestDto) {
+        return orderService.createOrder( orderRequestDto);
     }
 
     @DeleteMapping("/{order-id}/cancel")
