@@ -95,10 +95,9 @@ public class OrderService {
 
 
     @Transactional
-    public Orders cancelOrder(Long orderId){
+    public void cancelOrder(Long orderId){
         Orders orders = ordersRepository.findById(orderId).orElseThrow(() -> new RuntimeException("order with id "+orderId+" not found"));
         orders.setOrderStatus(OrderStatus.cancelled);
-        return orders;
     }
 
 }
