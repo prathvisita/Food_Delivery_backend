@@ -33,7 +33,7 @@ public class SecConfig {
         return http
                 .csrf(customizer -> customizer.disable())
                 .authorizeHttpRequests(authorizeRequests-> authorizeRequests
-                        .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/login","/error").permitAll()
                         .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session ->session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
