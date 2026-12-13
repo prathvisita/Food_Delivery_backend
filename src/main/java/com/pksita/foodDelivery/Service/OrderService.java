@@ -22,10 +22,9 @@ public class OrderService {
     private final OrderItemsRepository orderItemsRepository;
     private final OrdersRepository ordersRepository;
     private final UsersRepository usersRepository;
-    private final FoodsRepository foodsRepository;
     private final AddressRepository addressRepository;
-    private final CartRepository cartRepository;
     private final CartItemsRepository cartItemsRepository;
+    private final PaymentService paymentService;
 
     public List<Orders>getAllOrders(String username) {
         Users user =usersRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException("user with user name"+username+" not found"));
@@ -62,7 +61,7 @@ public class OrderService {
                 .orderId("ORD-" + UUID.randomUUID().toString().substring(0, 8))
                 .OrderDate(LocalDate.now())
                 .OrderTime(LocalTime.now())
-                .OrderStatus(OrderStatus.placed)
+                .OrderStatus(OrderStatus.payment_Pending)
                 .address(address)
                 .paymentType(orderRequestDto.getPaymentType())
                 .build();
@@ -87,8 +86,13 @@ public class OrderService {
         user.getAddresses().add(address);
         order.getOrderItems().add(item);
 
+        Double amount=food.getPrice()*cart.getQuantity();
+        paymentService.createPayment(order,amount,orderRequestDto.getPaymentType());
+
+
       return  order;
     }
+
 
     @Transactional
     public Orders cancelOrder(Long orderId){

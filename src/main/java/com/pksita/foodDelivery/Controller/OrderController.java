@@ -20,13 +20,13 @@ public class OrderController {
         return orderService.getAllOrders(username);
     }
 
-    @PostMapping
-    public Orders addOrder(@RequestBody OrderRequestDto  orderRequestDto) {
+    @PostMapping("/checkout")
+    public Orders placeOrder(@RequestBody OrderRequestDto  orderRequestDto) {
         return orderService.createOrder( orderRequestDto);
     }
 
     @DeleteMapping("/{order-id}/cancel")
-    public Orders deleteOrder(@PathVariable Long orderId) {
+    public Orders cancelOrder(@PathVariable Long orderId) {
        return orderService.cancelOrder(orderId);
     }
 

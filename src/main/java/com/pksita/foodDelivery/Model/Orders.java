@@ -2,6 +2,7 @@ package com.pksita.foodDelivery.Model;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.pksita.foodDelivery.Enum.OrderStatus;
+import com.pksita.foodDelivery.Enum.PaymentStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -36,11 +37,11 @@ public class Orders {
     private String paymentType;
 
     @Enumerated(EnumType.STRING)
-    private String paymentStatus;
+    private PaymentStatus paymentStatus;
 
 
 
-    private BigInteger quantity;
+    private Integer quantity;
 
     @OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("order")
@@ -57,7 +58,7 @@ public class Orders {
     @JsonIgnoreProperties("orders")
     private Restaurents restaurant;
 
-    @OneToOne(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @OneToOne(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnoreProperties("order")
     private Payments payment;
 

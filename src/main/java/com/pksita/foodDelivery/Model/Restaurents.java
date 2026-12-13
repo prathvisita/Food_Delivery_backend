@@ -21,6 +21,7 @@ public class Restaurents {
     @Column(name = "id")
     private Long id;
 
+    @Column(nullable = false)
     private String name;
 
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
@@ -28,6 +29,7 @@ public class Restaurents {
     @JsonIgnoreProperties("restaurent")
     private Address address;
 
+    @Column(nullable = false)
     private Double ratings;
 
     @OneToMany(mappedBy = "restaurant", fetch = FetchType.LAZY,cascade = CascadeType.ALL,orphanRemoval = true)

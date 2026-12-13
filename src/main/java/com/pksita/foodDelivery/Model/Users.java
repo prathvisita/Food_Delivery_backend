@@ -3,6 +3,7 @@ package com.pksita.foodDelivery.Model;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.*;
 
 //import jakarta.validation.constraints.Pattern
@@ -32,6 +33,7 @@ public class Users {
 
 
 
+    @Email
     private String email;
 
     @Column(length = 50, nullable = false)

@@ -5,4 +5,5 @@ public enum PaymentStatus {
     paymentConfirmed,
     paymentFailed,
     paymentCancelled,
+    Success,
 }
