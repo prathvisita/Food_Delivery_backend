@@ -15,9 +15,9 @@ import java.util.List;
 public class OrderController {
     private final OrderService orderService;
 
-    @GetMapping("/{username}")
-    public List<Orders> getOrders(@PathVariable String username) {
-        return orderService.getAllOrders(username);
+    @GetMapping
+    public List<Orders> getOrders() {
+        return orderService.getAllOrders();
     }
 
     @PostMapping("/checkout")

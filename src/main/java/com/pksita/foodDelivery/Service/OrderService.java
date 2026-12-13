@@ -26,8 +26,8 @@ public class OrderService {
     private final CartItemsRepository cartItemsRepository;
     private final PaymentService paymentService;
 
-    public List<Orders>getAllOrders(String username) {
-        Users user =usersRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException("user with user name"+username+" not found"));
+    public List<Orders>getAllOrders() {
+        Users user =usersRepository.findByUsername(SecurityContextHolder.getContext().getAuthentication().getName()).orElseThrow(() -> new UserNotFoundException("user with user name not found"));
         return user.getOrders();
     }
 
