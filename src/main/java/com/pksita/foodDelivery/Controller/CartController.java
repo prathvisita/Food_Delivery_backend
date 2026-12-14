@@ -20,7 +20,7 @@ public class CartController {
         return cartService.getCartItems();
     }
 
-    @PostMapping("/food-id/{id}")
+    @PostMapping("/food/{id}")
     public ResponseEntity<CartItems> createCartItem(@PathVariable Long id) {
         return ResponseEntity.ok(cartService.createCartItem(id));
     }

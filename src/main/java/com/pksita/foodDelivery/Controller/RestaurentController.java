@@ -15,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/restaurent")
+@RequestMapping("/api/v1/restaurents")
 public class RestaurentController {
 
     private final RestaurentService restaurentService;

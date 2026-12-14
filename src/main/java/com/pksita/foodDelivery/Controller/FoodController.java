@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Set;
 
 @RestController
-@RequestMapping("/api/v1/Foods")
+@RequestMapping("/api/v1/foods")
 @RequiredArgsConstructor
 public class FoodController {
     private final FoodService foodService;
@@ -23,24 +23,24 @@ public class FoodController {
         return ResponseEntity.ok().body(foodService.getAllFoods());
     }
 
-    @GetMapping("/rest-id/{id}")
+    @GetMapping("/restaurent/{id}")
     public ResponseEntity<Set<Foods>> getFoodsByRestaurantId(@PathVariable Long id){
         return ResponseEntity.ok(foodService.getAllFoodsByRestaurantId(id));
     }
 
-    @PostMapping("/rest-id/{id}")
+    @PostMapping("/restaurent/{id}")
     public ResponseEntity<Foods> saveFood(@RequestBody FoodRequestDto foods, @PathVariable Long id){
         return ResponseEntity.status(HttpStatus.CREATED).body(foodService.saveFoods(foods, id));
     }
 
 
-    @DeleteMapping("/food-id/{id}/rest-id/{restId}")
+    @DeleteMapping("/food/{id}/restaurent/{restId}")
     public ResponseEntity<?> deleteFood(@PathVariable Long id, @PathVariable Long restId){
         foodService.deleteFoods(id,restId);
         return ResponseEntity.noContent().build();
     }
 
-    @PutMapping("/food-id/{id}")
+    @PutMapping("/food/{id}")
     public ResponseEntity<Foods> updateFood(@RequestBody FoodRequestDto foodRequestDto,@PathVariable Long id){
         return ResponseEntity.ok(foodService.updateFoods(foodRequestDto,id));
     }
